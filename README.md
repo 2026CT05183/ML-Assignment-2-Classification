@@ -1,23 +1,21 @@
-
 # Machine Learning Assignment 2
 ## Comparative Analysis of Classification Models
 
-**Programme:** M.Tech Artificial Intelligence and Machine Learning
-**Course:** Machine Learning
+**Student:** Bommakanti Ambareesh  
+**BITS ID:** 2026CT05183  
+**Programme:** MTECH AIML  
+**Course:** Machine Learning  
 **Assignment:** Classification Models
 
 ---
 
 ## 1. Problem Statement
 
-The objective of this project is to implement and evaluate multiple
-machine learning classification algorithms on a common dataset.
+The objective of this project is to implement and evaluate multiple machine-learning classification algorithms on a common dataset. The UCI Adult Census Income dataset is used to predict whether an individual's annual income exceeds $50,000 based on demographic and employment-related attributes.
 
-The project uses the UCI Adult Census Income dataset to predict
-whether an individual's income exceeds $50,000 based on demographic
-and employment-related attributes.
+The Adult dataset was selected because it contains more than 48,000 observations, 14 input features, a mixture of numerical and categorical variables, missing values, and a non-uniform target distribution. These properties make it suitable for evaluating preprocessing methods and comparing several classification algorithms under the assignment requirements.
 
-Five classification algorithms are implemented and evaluated:
+Five classification algorithms are implemented:
 
 1. Logistic Regression
 2. Decision Tree Classifier
@@ -25,22 +23,17 @@ Five classification algorithms are implemented and evaluated:
 4. Gaussian Naive Bayes
 5. Random Forest Classifier
 
-The models are evaluated using Accuracy, AUC, Precision, Recall,
-F1 Score and Matthews Correlation Coefficient (MCC).
+The models are evaluated using Accuracy, AUC, Precision, Recall, F1 Score and Matthews Correlation Coefficient (MCC).
 
 ---
 
 ## 2. Dataset Description
 
-**Dataset:** Adult Census Income Dataset
+**Dataset:** Adult Census Income Dataset  
+**Source:** UCI Machine Learning Repository  
+**Dataset URL:** https://archive.ics.uci.edu/dataset/2/adult
 
-**Source:** UCI Machine Learning Repository
-
-**Dataset URL:**
-https://archive.ics.uci.edu/dataset/2/adult
-
-The dataset contains demographic and employment-related information
-used to predict an individual's income category.
+The dataset contains demographic and employment-related information used to predict an individual's income category.
 
 ### Dataset Statistics
 
@@ -49,6 +42,8 @@ used to predict an individual's income category.
 | Original records | 48,842 |
 | Records after duplicate removal | 48,790 |
 | Input features | 14 |
+| Numerical features | 6 |
+| Categorical features | 8 |
 | Target variable | income |
 | Classification type | Binary |
 | Training records | 39,032 |
@@ -65,174 +60,97 @@ The target variable is `income`.
 
 ### Feature Types
 
-The dataset contains 6 numerical features and 8 categorical features.
+**Numerical features:** age, fnlwgt, education-num, capital-gain, capital-loss, hours-per-week.
 
-**Numerical features:**
-- age
-- fnlwgt
-- education-num
-- capital-gain
-- capital-loss
-- hours-per-week
+**Categorical features:** workclass, education, marital-status, occupation, relationship, race, sex, native-country.
 
-**Categorical features:**
-- workclass
-- education
-- marital-status
-- occupation
-- relationship
-- race
-- sex
-- native-country
-
-### Class Distribution
-
-After duplicate removal:
+### Class Distribution After Duplicate Removal
 
 | Income Category | Records | Percentage |
 |---|---:|---:|
 | <=50K | 37,109 | 76.06% |
 | >50K | 11,681 | 23.94% |
 
-The dataset exhibits class imbalance because the <=50K category
-represents approximately 76% of the observations.
-
-Therefore, multiple evaluation metrics are considered rather
-than relying solely on classification accuracy.
+The target distribution is imbalanced, so multiple evaluation metrics are used rather than relying only on accuracy.
 
 ---
 
-## 3. GitHub Repository Link
+## 3. GitHub Repository
 
-**Repository URL:** [https://github.com/2026CT05183/ML-Assignment-2-Classification]
+**Repository URL:** https://github.com/2026CT05183/ML-Assignment-2-Classification
 
-The repository contains the complete source notebook, saved
-classification pipelines, test dataset, evaluation results,
-visualizations and dependency information.
+The repository contains the Jupyter notebook, `requirements.txt`, `test_data.csv`, saved model pipelines, evaluation CSV files and visualization outputs.
 
 ---
 
 ## 4. Data Preprocessing
 
-The following preprocessing operations were performed:
-
 ### 4.1 Duplicate Removal
 
-A total of 52 duplicate records were identified and removed.
-
-The final dataset contains 48,790 records.
+A total of 52 duplicate records were identified and removed. The cleaned dataset contains 48,790 records.
 
 ### 4.2 Missing Value Handling
 
-Missing values were identified in three categorical features.
+After duplicate removal, missing values were recorded in three categorical features:
 
 | Feature | Missing Values |
 |---|---:|
 | workclass | 2,795 |
 | occupation | 2,805 |
 | native-country | 856 |
-| Total | 6,456 |
+| **Total** | **6,456** |
 
-Missing categorical values were replaced with the category
-"Unknown" using SimpleImputer.
-
-Numerical features were configured to use median imputation.
+The categorical pipeline replaces missing values with the constant category `Unknown`. The numerical pipeline uses median imputation.
 
 ### 4.3 Categorical Encoding
 
-OneHotEncoder was applied to categorical features.
-
-The configuration used was:
-
-- handle_unknown = ignore
-- Dense numerical output
+`OneHotEncoder` is applied to categorical features with `handle_unknown="ignore"` and dense output (`sparse_output=False`).
 
 ### 4.4 Feature Scaling
 
-StandardScaler was applied to numerical features.
-
-This is particularly important for algorithms such as
-Logistic Regression and KNN.
+`StandardScaler` is applied to numerical features. This places numerical variables on a comparable scale for algorithms such as Logistic Regression and KNN.
 
 ### 4.5 Train-Test Split
 
-The dataset was divided using an 80:20 train-test split.
+An 80:20 stratified train-test split is used with `random_state=42`.
 
 | Dataset | Records |
 |---|---:|
 | Training | 39,032 |
 | Testing | 9,758 |
 
-Stratification was applied to preserve the class distribution.
-
-The random seed was fixed at 42 for reproducibility.
+Stratification preserves the class proportions in the training and testing subsets.
 
 ### 4.6 Prevention of Data Leakage
 
-Scikit-learn Pipeline and ColumnTransformer were used to
-combine preprocessing and model training.
-
-Imputation, encoding and scaling parameters were learned
-from training data only.
-
-The same fitted transformations were applied to the
-testing data without refitting.
+A scikit-learn `Pipeline` is created for each classifier, with a `ColumnTransformer` for preprocessing. The imputers, encoder and scaler are fitted as part of the pipeline using training data only; the fitted transformations are then applied to the test data.
 
 ---
 
-## 5. Machine Learning Models Used
+## 5. Machine Learning Models and Configurations
 
-All five classifiers were trained and evaluated on the same
-training and testing datasets.
+All five classifiers are trained and evaluated on the same training and testing subsets.
 
-### 5.1 Logistic Regression
-
-Configuration:
-- Maximum iterations: 2000
-- Solver: lbfgs
-- Random state: 42
-
-### 5.2 Decision Tree Classifier
-
-Configuration:
-- Minimum samples per leaf: 2
-- Random state: 42
-
-### 5.3 K-Nearest Neighbors
-
-Configuration:
-- Number of neighbors: 5
-- Weights: uniform
-- Distance metric: Minkowski
-- Power parameter: 2
-
-### 5.4 Gaussian Naive Bayes
-
-Configuration:
-- Variance smoothing: 1e-9
-
-### 5.5 Random Forest Classifier
-
-Configuration:
-- Number of estimators: 200
-- Maximum features: sqrt
-- Minimum samples per leaf: 2
-- Random state: 42
+| Model | Configuration used |
+|---|---|
+| Logistic Regression | `max_iter=2000`, `solver="lbfgs"`, `random_state=42` |
+| Decision Tree | `min_samples_leaf=2`, `random_state=42` |
+| K-Nearest Neighbors | `n_neighbors=5`, `weights="uniform"`, `metric="minkowski"`, `p=2`, `n_jobs=-1` |
+| Gaussian Naive Bayes | `var_smoothing=1e-9` |
+| Random Forest | `n_estimators=200`, `max_features="sqrt"`, `min_samples_leaf=2`, `random_state=42`, `n_jobs=-1` |
 
 ---
 
 ## 6. Model Evaluation and Comparison
 
-All models were evaluated using six metrics.
+The following metrics are calculated on the held-out test data:
 
-### Evaluation Metrics
-
-- Accuracy: Measures the proportion of correct predictions.
-- AUC: Measures the ability to distinguish between the two classes.
-- Precision: Measures the correctness of positive predictions.
-- Recall: Measures the proportion of actual positive cases identified.
-- F1 Score: Harmonic mean of Precision and Recall.
-- MCC: Measures the correlation between actual and predicted classifications.
+- **Accuracy:** Proportion of predictions that are correct.
+- **AUC:** Ability of the model to distinguish between the two classes across thresholds.
+- **Precision:** Proportion of predicted positive cases that are actual positive cases.
+- **Recall:** Proportion of actual positive cases identified by the model.
+- **F1 Score:** Harmonic mean of precision and recall.
+- **MCC:** Correlation between the true and predicted class labels.
 
 ### Comparative Performance Table
 
@@ -248,34 +166,14 @@ All models were evaluated using six metrics.
 
 ## 7. Graphical Representation
 
-### 7.1 Model Performance Comparison
+The repository includes the following visual comparisons:
 
-![Model Performance Comparison](results/model_performance_comparison.png)
+- `results/model_performance_comparison.png` — comparison of all six evaluation metrics.
+- `results/model_performance_heatmap.png` — metric heatmap for all five classifiers.
+- `results/confusion_matrices.png` — confusion matrices for the five classifiers.
+- `results/roc_curve_comparison.png` — ROC curves and AUC comparison.
 
-This visualization compares all six evaluation metrics
-across the five implemented classification algorithms.
-
-### 7.2 Performance Heatmap
-
-![Performance Heatmap](results/model_performance_heatmap.png)
-
-The heatmap provides a consolidated comparison of
-classification performance.
-
-### 7.3 Confusion Matrices
-
-![Confusion Matrices](results/confusion_matrices.png)
-
-The confusion matrices illustrate the true positive,
-true negative, false positive and false negative predictions
-for each classifier.
-
-### 7.4 ROC Curve Comparison
-
-![ROC Curves](results/roc_curve_comparison.png)
-
-The ROC curves compare the discrimination ability of
-the five classifiers at different classification thresholds.
+The confusion matrix counts are also exported to `results/confusion_matrix_summary.csv`, and the metric table is exported to `results/model_performance_metrics.csv`.
 
 ---
 
@@ -293,53 +191,21 @@ the five classifiers at different classification thresholds.
 
 ## 9. Observations on Model Performance
 
-### Logistic Regression
+**Logistic Regression:** Achieved 85.56% accuracy and an AUC of 0.9098. It provided a strong baseline with an F1 score of 0.6718.
 
-Logistic Regression achieved 85.56% accuracy and an AUC
-of 0.9098. It demonstrated strong classification performance
-and provided a competitive baseline.
+**Decision Tree:** Achieved 83.17% accuracy and an AUC of 0.7867. Its overall performance was lower than the leading models in this experiment.
 
-### Decision Tree
+**K-Nearest Neighbors:** Achieved 83.72% accuracy and an AUC of 0.8670. It showed moderate, reasonably balanced performance, but did not outperform Logistic Regression or Random Forest.
 
-Decision Tree achieved 83.17% accuracy and an AUC of 0.7867.
-It performed reasonably well but demonstrated comparatively
-weaker class discrimination than the other models.
+**Gaussian Naive Bayes:** Achieved the highest recall (0.9341) and the lowest false-negative count (154). Its precision was 0.3707, and it produced 3,704 false positives, so many of its positive predictions were incorrect.
 
-### K-Nearest Neighbors
-
-KNN achieved 83.72% accuracy and an AUC of 0.8670.
-It demonstrated moderate classification performance
-but did not outperform Logistic Regression or Random Forest.
-
-### Gaussian Naive Bayes
-
-Gaussian Naive Bayes achieved the highest recall of 93.41%.
-However, its precision was 37.07%, indicating a high number
-of false positive predictions.
-
-It identified most actual higher-income observations but
-was less reliable when predicting the higher-income category.
-
-### Random Forest
-
-Random Forest achieved the highest accuracy, AUC, precision,
-F1 Score and MCC among the five classifiers.
-
-It also produced the lowest false positive and false negative
-counts in the confusion matrix comparison.
-
-It demonstrated the strongest overall baseline performance.
+**Random Forest:** Achieved the highest accuracy (0.8679), AUC (0.9213), precision (0.7739), F1 score (0.6965) and MCC (0.6182). It also had the fewest false positives (432). It did not have the fewest false negatives; Gaussian Naive Bayes had fewer.
 
 ---
 
 ## 10. Overall Winner
 
-**Random Forest Classifier**
-
-Random Forest was selected as the overall winner based on
-its performance across the six evaluation metrics.
-
-Its results were:
+**Random Forest Classifier** is the overall best-performing model based on five of the six evaluation metrics.
 
 | Metric | Score |
 |---|---:|
@@ -350,29 +216,24 @@ Its results were:
 | F1 Score | 0.6965 |
 | MCC | 0.6182 |
 
-It achieved the highest performance in five of the six metrics
-and demonstrated the best overall balance among the
-implemented classifiers.
+Gaussian Naive Bayes has the highest recall, so it may be relevant when identifying more of the actual >50K cases is the priority. However, its high false-positive count reduces precision and overall accuracy.
 
 ---
 
 ## 11. Repository Structure
 
 ```text
-ML_Assignment_2/
-│
+ML-Assignment-2-Classification/
 ├── ML_Assignment_2_Classification_Models.ipynb
 ├── README.md
 ├── requirements.txt
 ├── test_data.csv
-│
 ├── model/
 │   ├── logistic_regression.joblib
 │   ├── decision_tree.joblib
 │   ├── k_nearest_neighbors.joblib
 │   ├── gaussian_naive_bayes.joblib
 │   └── random_forest.joblib
-│
 └── results/
     ├── model_performance_metrics.csv
     ├── confusion_matrix_summary.csv
@@ -380,3 +241,20 @@ ML_Assignment_2/
     ├── model_performance_heatmap.png
     ├── confusion_matrices.png
     └── roc_curve_comparison.png
+```
+
+## 12. Execution Instructions
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/2026CT05183/ML-Assignment-2-Classification.git
+   cd ML-Assignment-2-Classification
+   ```
+2. Install the pinned dependencies:
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+3. Restart the Jupyter kernel after installation so that it uses the installed package versions.
+4. Open `ML_Assignment_2_Classification_Models.ipynb` in Jupyter Notebook or JupyterLab and run the cells from top to bottom.
+
+The notebook retrieves the Adult dataset from the UCI repository through `ucimlrepo`, so internet access is required when running the dataset-loading cell.
