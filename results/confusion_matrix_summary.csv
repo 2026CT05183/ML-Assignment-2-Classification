@@ -1,0 +1,6 @@
+Model,True Negative,False Positive,False Negative,True Positive
+Logistic Regression,6907,515,894,1442
+Decision Tree,6725,697,945,1391
+K-Nearest Neighbors,6751,671,918,1418
+Gaussian Naive Bayes,3718,3704,154,2182
+Random Forest,6990,432,857,1479

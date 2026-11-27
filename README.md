@@ -104,7 +104,7 @@ than relying solely on classification accuracy.
 
 ## 3. GitHub Repository Link
 
-**Repository URL:** [https://github.com/2026CT05183/ML-Assignment-2-Classification]
+**Repository URL:** [ADD YOUR GITHUB REPOSITORY URL HERE]
 
 The repository contains the complete source notebook, saved
 classification pipelines, test dataset, evaluation results,
